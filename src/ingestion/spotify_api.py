@@ -2,23 +2,18 @@
 
 # code = AQBdzfRw8ITzwSZ5g2m0ztXp_Z1PahT34MunmXhc_GBybX4wwrvchj-RCkCotJUHdQaM0a3Pza_sI61pheW09rdpxfeakxrkGMNVESph1DpgUJRl8DLjdSkGhMUDM_2t001H0wNWyQAiUIFisBqfts-XQC7hQtYcLPIRBnXTVAw2uMHXqjzuO_HGXMD1LBjoLa4wxDM07zG4KA4pC3GnTI72UYfRu38eMzBDxSMnEe4&state=spotify_test_001
 
+import webbrowser
 
-var client_id = 'ac659ebc10294d3aa75173aeb8f131ff'
-var redirect_uri = 'http://127.0.0.1:8888/callback'
+client_id = "ac659ebc10294d3aa75173aeb8f131ff"
+redirect_uri = "http://127.0.0.1:8888/callback"
+scope = "user-library-read user-read-recently-played"
 
-var app = express()
+auth_url = (
+    "https://accounts.spotify.com/authorize"
+    f"?client_id={client_id}"
+    "&response_type_code"
+    f"&redirect_uri={redirect_uri}"
+    f"&scope{scope.replace(' ', '%20')}"
+)
 
-app.get('/login', function(req, res) {
-
-  var state = generateRandomString(16);
-  var scope = 'user-read-private user-read-email';
-
-  res.redirect('https://accounts.spotify.com/authorize?' +
-    querystring.stringify({
-      response_type: 'code',
-      client_id: client_id,
-      scope: scope,
-      redirect_uri: redirect_uri,
-      state: state
-    }));
-})
+webbrowser.open(auth_url)
